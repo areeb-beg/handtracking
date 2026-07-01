@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IR Hand Tracker</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>IR Hand Tracker</h1>
+            <p id="statusLine">Idle</p>
+          </div>
+        </div>
+
+        <div class="toolbar" aria-label="Capture controls">
+          <button id="startButton" type="button">Start</button>
+          <button id="stopButton" type="button" disabled>Stop</button>
+          <button id="calibrateOpenButton" type="button">Open Pose</button>
+          <button id="calibrateClosedButton" type="button">Closed Pose</button>
+          <button id="recordButton" type="button">Record Frame</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="stage" aria-label="Camera preview">
+          <div class="canvas-wrap">
+            <video id="cameraVideo" playsinline muted></video>
+            <img id="nativeStream" alt="" />
+            <canvas id="previewCanvas"></canvas>
+          </div>
+        </section>
+
+        <aside class="sidebar" aria-label="Tracking data">
+          <section class="panel compact">
+            <div class="metrics">
+              <div>
+                <span class="metric-label">FPS</span>
+                <strong id="fpsValue">0.0</strong>
+              </div>
+              <div>
+                <span class="metric-label">Confidence</span>
+                <strong id="confidenceValue">--</strong>
+              </div>
+              <div>
+                <span class="metric-label">Mode</span>
+                <strong id="modeValue">--</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Source</h2>
+            <label>
+              Capture
+              <select id="sourceSelect">
+                <option value="browser">Browser Camera</option>
+                <option value="native">Native IR Stream</option>
+              </select>
+            </label>
+            <label>
+              Camera
+              <select id="cameraSelect"></select>
+            </label>
+            <label>
+              Native URL
+              <input id="nativeUrlInput" type="url" value="http://127.0.0.1:8765/video.mjpg" />
+            </label>
+            <label>
+              Model
+              <select id="modelSelect">
+                <option value="mediapipe">MediaPipe Hands</option>
+                <option value="native-classical">Native Classical CV</option>
+              </select>
+            </label>
+          </section>
+
+          <section class="panel">
+            <h2>Controls</h2>
+            <label>
+              Sensitivity
+              <input id="sensitivityInput" type="range" min="0" max="100" value="50" />
+            </label>
+            <label>
+              Contrast
+              <input id="contrastInput" type="range" min="70" max="220" value="125" />
+            </label>
+            <label>
+              Brightness
+              <input id="brightnessInput" type="range" min="70" max="180" value="105" />
+            </label>
+            <div class="toggles" aria-label="Overlay options">
+              <label><input id="landmarksToggle" type="checkbox" checked /> Landmarks</label>
+              <label><input id="skeletonToggle" type="checkbox" checked /> Skeleton</label>
+              <label><input id="outlineToggle" type="checkbox" checked /> Outline</label>
+              <label><input id="mirrorToggle" type="checkbox" checked /> Mirror</label>
+              <label><input id="preprocessToggle" type="checkbox" checked /> IR Prep</label>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Finger State</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Finger</th>
+                  <th>X</th>
+                  <th>Y</th>
+                  <th>Z</th>
+                  <th>State</th>
+                </tr>
+              </thead>
+              <tbody id="fingerTable"></tbody>
+            </table>
+          </section>
+
+          <section class="panel">
+            <h2>Diagnostics</h2>
+            <pre id="debugOutput">{}</pre>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
